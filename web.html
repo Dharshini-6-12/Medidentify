@@ -1,0 +1,3968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MedIdentify | Smart Medicine Identification</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f8fc;
+    color:#17233c;
+    min-height:100vh;
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:
+    linear-gradient(135deg,#1167a5,#428bd4);
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.15);
+}
+
+.header-container{
+    max-width:1450px;
+    margin:auto;
+    min-height:95px;
+
+    padding:15px 30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    width:62px;
+    height:62px;
+
+    background:white;
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.15);
+}
+
+.pill-icon{
+    font-size:36px;
+
+    animation:
+    pillFloat 3s ease-in-out infinite;
+}
+
+@keyframes pillFloat{
+
+    50%{
+        transform:
+        translateY(-5px)
+        rotate(8deg);
+    }
+
+}
+
+.brand-text h1{
+    color:white;
+    font-size:29px;
+    margin-bottom:4px;
+}
+
+.brand-text p{
+    color:#e8f5ff;
+    font-size:14px;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.language-select{
+
+    width:145px;
+    height:45px;
+
+    border:none;
+    border-radius:12px;
+
+    padding:0 14px;
+
+    background:white;
+
+    color:#17233c;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    outline:none;
+}
+
+
+/* =========================================================
+   BACKGROUND EFFECTS
+========================================================= */
+
+.background{
+    position:fixed;
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+.glow{
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.18;
+}
+
+.glow1{
+    background:#1598dc;
+    top:10%;
+    left:-150px;
+}
+
+.glow2{
+    background:#7357ff;
+    right:-150px;
+    top:40%;
+}
+
+.glow3{
+    background:#00c9a7;
+    left:40%;
+    bottom:-200px;
+}
+
+.particle{
+    position:absolute;
+
+    color:#1988c9;
+
+    opacity:.12;
+
+    animation:
+    particleMove linear infinite;
+}
+
+@keyframes particleMove{
+
+    0%{
+        transform:
+        translateY(110vh)
+        rotate(0);
+    }
+
+    100%{
+        transform:
+        translateY(-20vh)
+        rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    max-width:1400px;
+
+    min-height:570px;
+
+    margin:30px auto;
+
+    padding:65px;
+
+    border-radius:35px;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:50px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #092b4a,
+        #0871ae,
+        #218ed0
+    );
+
+    box-shadow:
+    0 25px 60px rgba(12,75,115,.25);
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+    linear-gradient(
+        rgba(255,255,255,.04) 1px,
+        transparent 1px
+    ),
+    linear-gradient(
+        90deg,
+        rgba(255,255,255,.04) 1px,
+        transparent 1px
+    );
+
+    background-size:40px 40px;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+
+    max-width:680px;
+}
+
+.live-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:9px 15px;
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,.1);
+
+    border:
+    1px solid rgba(255,255,255,.2);
+
+    font-size:12px;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:22px;
+}
+
+.live-dot{
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#40ed9e;
+
+    box-shadow:
+    0 0 12px #40ed9e;
+
+    animation:
+    livePulse 1.5s infinite;
+}
+
+@keyframes livePulse{
+
+    50%{
+        transform:scale(1.5);
+        opacity:.4;
+    }
+
+}
+
+.hero h2{
+
+    font-size:
+    clamp(40px,5vw,67px);
+
+    line-height:1.05;
+
+    letter-spacing:-2px;
+
+    margin-bottom:23px;
+}
+
+.hero h2 span{
+
+    display:block;
+
+    background:
+    linear-gradient(
+        90deg,
+        #6de7ff,
+        white,
+        #91f2c8
+    );
+
+    color:transparent;
+
+    background-clip:text;
+}
+
+.hero-description{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:
+    rgba(255,255,255,.78);
+
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:13px;
+
+    margin-bottom:35px;
+}
+
+.hero-btn{
+
+    padding:15px 23px;
+
+    border-radius:12px;
+
+    border:none;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.hero-btn.primary{
+
+    background:white;
+
+    color:#08659d;
+}
+
+.hero-btn.secondary{
+
+    background:
+    rgba(255,255,255,.1);
+
+    color:white;
+
+    border:
+    1px solid rgba(255,255,255,.3);
+}
+
+.hero-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.2);
+}
+
+
+/* =========================================================
+   HERO STATS
+========================================================= */
+
+.stats{
+
+    display:flex;
+
+    gap:12px;
+}
+
+.stat{
+
+    padding:13px 18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.09);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    min-width:130px;
+}
+
+.stat strong{
+
+    display:block;
+
+    font-size:22px;
+}
+
+.stat span{
+
+    font-size:11px;
+
+    color:
+    rgba(255,255,255,.65);
+}
+
+
+/* =========================================================
+   HERO MEDICAL ANIMATION
+========================================================= */
+
+.hero-visual{
+
+    width:440px;
+    height:440px;
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+}
+
+.ring{
+
+    position:absolute;
+
+    border:
+    1px solid rgba(255,255,255,.16);
+
+    border-radius:50%;
+}
+
+.ring1{
+    width:260px;
+    height:260px;
+
+    animation:
+    rotate 15s linear infinite;
+}
+
+.ring2{
+    width:350px;
+    height:350px;
+
+    border-style:dashed;
+
+    animation:
+    rotateReverse 20s linear infinite;
+}
+
+.ring3{
+    width:430px;
+    height:430px;
+
+    animation:
+    rotate 30s linear infinite;
+}
+
+@keyframes rotate{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+@keyframes rotateReverse{
+
+    to{
+        transform:rotate(-360deg);
+    }
+
+}
+
+.medicine-orb{
+
+    width:205px;
+    height:205px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.2),
+        rgba(255,255,255,.03)
+    );
+
+    border:
+    1px solid rgba(255,255,255,.3);
+
+    box-shadow:
+    0 0 80px rgba(79,220,255,.3);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    animation:
+    orbFloat 4s ease-in-out infinite;
+
+    position:relative;
+}
+
+@keyframes orbFloat{
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+}
+
+.big-pill{
+
+    width:110px;
+    height:48px;
+
+    border-radius:50px;
+
+    transform:rotate(-35deg);
+
+    background:
+    linear-gradient(
+        90deg,
+        #ffb347 50%,
+        #ff347d 50%
+    );
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.3);
+
+    position:relative;
+
+    z-index:2;
+}
+
+.big-pill::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,.7);
+
+    right:15px;
+    top:7px;
+}
+
+.scan-line{
+
+    position:absolute;
+
+    width:160px;
+    height:2px;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        #65e7ff,
+        transparent
+    );
+
+    box-shadow:
+    0 0 15px #65e7ff;
+
+    animation:
+    scan 2.5s ease-in-out infinite;
+}
+
+@keyframes scan{
+
+    0%,100%{
+        transform:translateY(-75px);
+    }
+
+    50%{
+        transform:translateY(75px);
+    }
+
+}
+
+.floating-card{
+
+    position:absolute;
+
+    padding:12px 16px;
+
+    border-radius:13px;
+
+    background:
+    rgba(255,255,255,.11);
+
+    border:
+    1px solid rgba(255,255,255,.18);
+
+    backdrop-filter:blur(15px);
+
+    display:flex;
+
+    gap:9px;
+
+    align-items:center;
+
+    animation:
+    floatCard 4s ease-in-out infinite;
+}
+
+.floating-card small{
+    display:block;
+    font-size:9px;
+    color:rgba(255,255,255,.55);
+}
+
+.floating-card strong{
+    font-size:12px;
+}
+
+.card1{
+    top:45px;
+    right:0;
+}
+
+.card2{
+    bottom:55px;
+    left:0;
+    animation-delay:-1.5s;
+}
+
+.card3{
+    right:-20px;
+    top:200px;
+    animation-delay:-3s;
+}
+
+@keyframes floatCard{
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+
+
+/* =========================================================
+   MAIN CARDS
+========================================================= */
+
+.card-section,
+.result-section{
+
+    max-width:1350px;
+
+    margin:30px auto;
+
+    padding:40px 35px;
+
+    background:
+    rgba(255,255,255,.94);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 12px 40px rgba(25,65,100,.08);
+
+    border:
+    1px solid #e2edf6;
+}
+
+.section-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    margin-bottom:30px;
+}
+
+.section-header h2{
+
+    font-size:27px;
+
+    margin-bottom:9px;
+}
+
+.section-header p{
+
+    color:#6c7e95;
+
+    font-size:16px;
+}
+
+.instruction-btn{
+
+    border:none;
+
+    background:#1478b8;
+
+    color:white;
+
+    padding:13px 20px;
+
+    border-radius:11px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.instruction-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 8px 20px rgba(20,120,184,.25);
+}
+
+
+/* =========================================================
+   HEALTH GRID
+========================================================= */
+
+.health-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(6,1fr);
+
+    gap:16px;
+}
+
+.health-card{
+
+    min-height:125px;
+
+    border:2px solid #e1eaf3;
+
+    border-radius:18px;
+
+    background:#fbfdff;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.health-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    border-radius:50%;
+
+    background:
+    rgba(27,137,202,.06);
+
+    top:-50px;
+    right:-50px;
+
+    transition:.3s;
+}
+
+.health-card:hover{
+
+    transform:
+    translateY(-7px)
+    scale(1.02);
+
+    border-color:#1683c4;
+
+    box-shadow:
+    0 15px 30px rgba(20,120,180,.12);
+}
+
+.health-card.selected{
+
+    border-color:#147bc0;
+
+    background:#eaf6ff;
+
+    box-shadow:
+    0 0 0 2px #147bc0;
+}
+
+.health-icon{
+
+    font-size:37px;
+
+    position:relative;
+}
+
+.health-name{
+
+    font-weight:bold;
+
+    text-align:center;
+
+    font-size:14px;
+
+    position:relative;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box{
+
+    padding:25px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #f4faff,
+        #eef7ff
+    );
+
+    border:
+    1px solid #d9eaf6;
+}
+
+.search-container{
+
+    display:flex;
+
+    gap:12px;
+}
+
+#medicineCode{
+
+    flex:1;
+
+    height:58px;
+
+    border:
+    2px solid #d9e4ee;
+
+    border-radius:13px;
+
+    padding:0 18px;
+
+    font-size:17px;
+
+    outline:none;
+
+    transition:.3s;
+}
+
+#medicineCode:focus{
+
+    border-color:#1680c1;
+
+    box-shadow:
+    0 0 0 4px rgba(22,128,193,.1);
+}
+
+.search-btn{
+
+    min-width:135px;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:13px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0873b4,
+        #1c94d0
+    );
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.search-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(15,115,180,.25);
+}
+
+.input-hint{
+
+    margin-top:12px;
+
+    color:#71839a;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.result-section{
+
+    border-top:
+    5px solid #1681c1;
+
+    animation:
+    resultIn .6s ease;
+}
+
+@keyframes resultIn{
+
+    from{
+        opacity:0;
+        transform:
+        translateY(30px)
+        scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+
+}
+
+.result-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+}
+
+.close-btn{
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#edf3f8;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.close-btn:hover{
+
+    transform:rotate(90deg);
+
+    background:#dce8f2;
+}
+
+
+/* =========================================================
+   MEDICINE RESULT
+========================================================= */
+
+.medicine-result{
+
+    padding:30px;
+
+    border-radius:22px;
+
+    background:white;
+
+    border:
+    1px solid #dce9f3;
+
+    box-shadow:
+    0 15px 40px rgba(25,80,120,.08);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.medicine-result::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    background:
+    rgba(26,136,202,.06);
+
+    right:-70px;
+    top:-70px;
+}
+
+.result-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+    position:relative;
+}
+
+.medicine-name{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.medicine-icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:17px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff0dc,
+        #ffe0ec
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:32px;
+}
+
+.medicine-name h3{
+
+    color:#176fae;
+
+    font-size:27px;
+
+    margin-bottom:5px;
+}
+
+.medicine-name p{
+
+    color:#7a8ca1;
+
+    font-size:13px;
+}
+
+.verified{
+
+    padding:8px 13px;
+
+    border-radius:30px;
+
+    background:#e9fff5;
+
+    color:#09885c;
+
+    font-size:12px;
+
+    font-weight:bold;
+}
+
+.medicine-info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+
+    position:relative;
+}
+
+.info-item{
+
+    padding:17px;
+
+    border-radius:14px;
+
+    background:#f8fbfe;
+
+    border:
+    1px solid #e2ebf3;
+}
+
+.info-item label{
+
+    display:block;
+
+    color:#77899d;
+
+    font-size:12px;
+
+    margin-bottom:6px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.6px;
+}
+
+.info-item strong{
+
+    color:#20334c;
+
+    font-size:16px;
+}
+
+.result-note{
+
+    margin-top:20px;
+
+    padding:17px;
+
+    border-radius:13px;
+
+    background:#fff8e8;
+
+    border-left:
+    4px solid #e0a400;
+
+    color:#634c00;
+
+    line-height:1.6;
+
+    font-size:14px;
+}
+
+.result-actions{
+
+    margin-top:20px;
+
+    display:flex;
+
+    gap:12px;
+}
+
+.result-action{
+
+    padding:12px 18px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#147ab9;
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   SCANNING
+========================================================= */
+
+.scanning{
+
+    text-align:center;
+
+    padding:50px;
+}
+
+.scan-circle{
+
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+
+    border:
+    4px solid #d9eef9;
+
+    border-top-color:#1681c1;
+
+    margin:auto;
+
+    animation:
+    spin 1s linear infinite;
+}
+
+.scanning h3{
+
+    margin-top:20px;
+
+    color:#176fae;
+}
+
+.scanning p{
+
+    color:#71839a;
+
+    margin-top:8px;
+}
+
+
+/* =========================================================
+   NO RESULT
+========================================================= */
+
+.no-result{
+
+    text-align:center;
+
+    padding:45px;
+
+    border-radius:18px;
+
+    background:#fff5f5;
+
+    border:1px solid #ffd9d9;
+}
+
+.no-icon{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+}
+
+.no-result h3{
+
+    color:#a72c2c;
+
+    margin-bottom:8px;
+}
+
+.no-result p{
+
+    color:#7d6262;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+
+    margin-top:50px;
+
+    background:#111d31;
+
+    color:white;
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+.footer h3{
+
+    margin-bottom:15px;
+
+    font-size:18px;
+}
+
+.footer p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    color:#b9c5d4;
+
+    line-height:1.6;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   FLOATING BUTTONS
+========================================================= */
+
+.floating-actions{
+
+    position:fixed;
+
+    right:22px;
+    bottom:22px;
+
+    z-index:2000;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.float-btn{
+
+    width:48px;
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.15);
+
+    cursor:pointer;
+
+    font-size:19px;
+
+    transition:.3s;
+}
+
+.float-btn:hover{
+
+    transform:
+    translateY(-5px)
+    scale(1.05);
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification{
+
+    position:fixed;
+
+    right:25px;
+    bottom:85px;
+
+    z-index:3000;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0879b9,
+        #28a2d7
+    );
+
+    color:white;
+
+    padding:15px 22px;
+
+    border-radius:13px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.2);
+
+    transform:
+    translateX(150%);
+
+    transition:.4s;
+}
+
+.notification.show{
+
+    transform:
+    translateX(0);
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark{
+
+    background:#071522;
+
+    color:#eaf4ff;
+}
+
+body.dark .card-section,
+body.dark .result-section,
+body.dark .medicine-result{
+
+    background:#102335;
+
+    border-color:#1d3b50;
+}
+
+body.dark .health-card{
+
+    background:#102335;
+
+    border-color:#23465d;
+
+    color:white;
+}
+
+body.dark .health-name{
+
+    color:white;
+}
+
+body.dark .section-header h2,
+body.dark .result-header h2{
+
+    color:white;
+}
+
+body.dark .section-header p{
+
+    color:#9eb2c5;
+}
+
+body.dark .search-box{
+
+    background:#0d1f2e;
+
+    border-color:#23465d;
+}
+
+body.dark #medicineCode{
+
+    background:#091b2a;
+
+    color:white;
+
+    border-color:#29475c;
+}
+
+body.dark .info-item{
+
+    background:#0d1f2e;
+
+    border-color:#264358;
+}
+
+body.dark .info-item strong{
+
+    color:#e8f4ff;
+}
+
+body.dark .medicine-name h3{
+
+    color:#67cfff;
+}
+
+body.dark .float-btn{
+
+    background:#102335;
+
+    color:white;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+    .hero{
+
+        margin:20px;
+
+        padding:45px;
+
+    }
+
+    .hero-visual{
+
+        width:350px;
+        height:350px;
+
+        transform:scale(.85);
+    }
+
+    .health-grid{
+
+        grid-template-columns:
+        repeat(4,1fr);
+    }
+
+}
+
+@media(max-width:800px){
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .hero-content{
+
+        max-width:100%;
+    }
+
+    .hero-buttons,
+    .stats{
+
+        justify-content:center;
+    }
+
+    .hero-visual{
+
+        margin-top:-40px;
+    }
+
+    .health-grid{
+
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .header-container{
+
+        flex-direction:column;
+
+        gap:12px;
+    }
+
+    .header-actions{
+
+        width:100%;
+    }
+
+    .language-select{
+
+        width:100%;
+    }
+
+    .hero{
+
+        padding:40px 22px;
+
+        border-radius:25px;
+    }
+
+    .hero h2{
+
+        font-size:39px;
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+    }
+
+    .hero-btn{
+
+        width:100%;
+    }
+
+    .stats{
+
+        flex-direction:column;
+    }
+
+    .hero-visual{
+
+        transform:scale(.65);
+
+        margin-top:-70px;
+
+        margin-bottom:-70px;
+    }
+
+    .health-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .section-header{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .instruction-btn{
+
+        width:100%;
+    }
+
+    .search-container{
+
+        flex-direction:column;
+    }
+
+    .search-btn{
+
+        width:100%;
+    }
+
+    .medicine-info-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .result-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+    }
+
+}
+
+
+
+.date-card{
+    background:linear-gradient(135deg,#f0f9ff,#e8f7ff) !important;
+    border-color:#a9dff5 !important;
+}
+
+.expiry-card{
+    background:linear-gradient(135deg,#fff8ec,#fff3d9) !important;
+    border-color:#f2d38b !important;
+}
+
+.date-card strong{
+    color:#0877b5 !important;
+    font-size:17px;
+}
+
+.expiry-card strong{
+    color:#b06b00 !important;
+    font-size:17px;
+}
+
+.date-card label,
+.expiry-card label{
+    font-weight:bold;
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+    <div class="glow glow3"></div>
+
+</div>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+<div class="header-container">
+
+    <div class="brand">
+
+        <div class="logo">
+            <span class="pill-icon">💊</span>
+        </div>
+
+        <div class="brand-text">
+
+            <h1>MedIdentify</h1>
+
+            <p id="brandSubtitle">
+                Smart Medicine Identification
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="header-actions">
+
+        <select
+            id="languageSelect"
+            class="language-select">
+
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+            <option value="ml">മലയാളം</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+
+        </select>
+
+    </div>
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+    <div class="live-badge">
+
+        <span class="live-dot"></span>
+
+        <span id="liveText">
+            SMART HEALTHCARE SYSTEM
+        </span>
+
+    </div>
+
+
+    <h2 id="heroTitle">
+        Smart Medicine
+        <span>Identification</span>
+    </h2>
+
+
+    <p
+        class="hero-description"
+        id="heroDescription">
+
+        Identify medicines faster and access
+        simple healthcare information.
+
+    </p>
+
+
+    <div class="hero-buttons">
+
+        <button
+            class="hero-btn primary"
+            id="identifyBtn">
+
+            🔍
+            <span id="identifyText">
+                Identify Medicine
+            </span>
+
+        </button>
+
+
+        <button
+            class="hero-btn secondary"
+            id="heroSpeakBtn">
+
+            🔊
+            <span id="heroSpeakText">
+                Hear Instructions
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <strong>10+</strong>
+
+            <span id="stat1">
+                Health Categories
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong>5</strong>
+
+            <span id="stat2">
+                Languages
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong>24/7</strong>
+
+            <span id="stat3">
+                Accessible
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="hero-visual">
+
+    <div class="ring ring1"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring3"></div>
+
+
+    <div class="medicine-orb">
+
+        <div class="big-pill"></div>
+
+        <div class="scan-line"></div>
+
+    </div>
+
+
+    <div class="floating-card card1">
+
+        💊
+
+        <div>
+            <small id="floatMedicine">
+                Medicine
+            </small>
+
+            <strong id="floatIdentified">
+                Identified
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="floating-card card2">
+
+        ✓
+
+        <div>
+            <small id="floatStatus">
+                Status
+            </small>
+
+            <strong id="floatReady">
+                Ready
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="floating-card card3">
+
+        🔊
+
+        <div>
+            <small id="floatAccess">
+                Accessibility
+            </small>
+
+            <strong id="floatVoice">
+                Voice Enabled
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     HEALTH PROBLEM
+===================================================== -->
+
+<section class="card-section" id="healthSection">
+
+<div class="section-header">
+
+    <div>
+
+        <h2 id="healthTitle">
+            Select a Health Problem
+        </h2>
+
+        <p id="healthDescription">
+            Choose a problem to view related medicine information.
+        </p>
+
+    </div>
+
+
+    <button
+        class="instruction-btn"
+        id="healthInstructionBtn">
+
+        🔊
+        <span id="healthInstructionText">
+            Hear Instructions
+        </span>
+
+    </button>
+
+</div>
+
+
+<div class="health-grid">
+
+
+<button
+    class="health-card"
+    data-problem="fever">
+
+    <span class="health-icon">🌡️</span>
+
+    <span
+        class="health-name"
+        data-key="fever">
+        Fever
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="cough">
+
+    <span class="health-icon">🤧</span>
+
+    <span
+        class="health-name"
+        data-key="cough">
+        Cough
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="headache">
+
+    <span class="health-icon">🤕</span>
+
+    <span
+        class="health-name"
+        data-key="headache">
+        Headache
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="toothache">
+
+    <span class="health-icon">🦷</span>
+
+    <span
+        class="health-name"
+        data-key="toothache">
+        Toothache
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="acidity">
+
+    <span class="health-icon">🔥</span>
+
+    <span
+        class="health-name"
+        data-key="acidity">
+        Acidity
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="allergy">
+
+    <span class="health-icon">🤧</span>
+
+    <span
+        class="health-name"
+        data-key="allergy">
+        Allergy
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="bodyPain">
+
+    <span class="health-icon">💪</span>
+
+    <span
+        class="health-name"
+        data-key="bodyPain">
+        Body Pain
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="infection">
+
+    <span class="health-icon">🦠</span>
+
+    <span
+        class="health-name"
+        data-key="infection">
+        Infection
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="soreThroat">
+
+    <span class="health-icon">🗣️</span>
+
+    <span
+        class="health-name"
+        data-key="soreThroat">
+        Sore Throat
+    </span>
+
+</button>
+
+
+<button
+    class="health-card"
+    data-problem="vitamins">
+
+    <span class="health-icon">🍎</span>
+
+    <span
+        class="health-name"
+        data-key="vitamins">
+        Vitamin / Mineral
+    </span>
+
+</button>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CODE SEARCH
+===================================================== -->
+
+<section
+    class="card-section"
+    id="searchSection">
+
+<div class="section-header">
+
+    <div>
+
+        <h2 id="codeTitle">
+            Search Using Medicine Code
+        </h2>
+
+        <p id="codeDescription">
+            Enter the identification code printed on the medicine.
+        </p>
+
+    </div>
+
+
+    <button
+        class="instruction-btn"
+        id="codeInstructionBtn">
+
+        🔊
+        <span id="codeInstructionText">
+            Hear Instructions
+        </span>
+
+    </button>
+
+</div>
+
+
+<div class="search-box">
+
+<div class="search-container">
+
+    <input
+        type="text"
+        id="medicineCode"
+        placeholder="Example: FE001"
+        autocomplete="off"
+    >
+
+
+    <button
+        class="search-btn"
+        id="searchBtn">
+
+        🔍
+        <span id="searchText">
+            Search
+        </span>
+
+    </button>
+
+</div>
+
+
+<p
+    class="input-hint"
+    id="inputHint">
+
+    Example codes:
+    FE001, CO001, HE001, TO001, AC001
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section
+    class="result-section"
+    id="resultSection"
+    style="display:none;">
+
+<div class="result-header">
+
+    <h2 id="resultTitle">
+        Medicine Information
+    </h2>
+
+    <button
+        class="close-btn"
+        id="closeResult">
+
+        ×
+
+    </button>
+
+</div>
+
+
+<div id="resultContent"></div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+<h3 id="footerTitle">
+    MedIdentify | Smart & Accessible Medicine Information System
+</h3>
+
+<p id="footerWarning">
+
+    ⚠ Educational prototype only.
+    Verify medicine information with a qualified
+    healthcare professional and the medicine package.
+
+</p>
+
+</footer>
+
+
+<!-- =====================================================
+     FLOATING BUTTONS
+===================================================== -->
+
+<div class="floating-actions">
+
+<button
+    class="float-btn"
+    id="themeBtn">
+
+    🌙
+
+</button>
+
+
+<button
+    class="float-btn"
+    id="topBtn">
+
+    ↑
+
+</button>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   MEDICINE DATABASE
+========================================================= */
+
+const medicines = {
+
+    FE001:{
+        name:"Paracetamol",
+        category:"Fever / Pain Relief",
+        purpose:"Used for temporary relief of fever and mild pain.",
+        form:"Tablet",
+        manufacturingDate:"15-01-2026",
+        expiryDate:"14-01-2028",
+        warning:"Follow the instructions on the medicine package. Do not use this prototype as a substitute for professional medical advice."
+    },
+
+    CO001:{
+        name:"Cough Relief Medicine",
+        category:"Cough",
+        purpose:"Used for symptomatic relief of certain types of cough.",
+        form:"Syrup / Tablet",
+        manufacturingDate:"10-02-2026",
+        expiryDate:"09-02-2028",
+        warning:"The appropriate medicine depends on the type and cause of the cough."
+    },
+
+    HE001:{
+        name:"Headache Relief Medicine",
+        category:"Headache",
+        purpose:"May provide temporary relief for certain mild headaches.",
+        form:"Tablet",
+        manufacturingDate:"20-01-2026",
+        expiryDate:"19-01-2028",
+        warning:"Persistent or severe headaches should be evaluated by a healthcare professional."
+    },
+
+    TO001:{
+        name:"Dental Pain Relief",
+        category:"Toothache",
+        purpose:"May provide temporary relief from dental pain.",
+        form:"Tablet",
+        manufacturingDate:"05-03-2026",
+        expiryDate:"04-03-2028",
+        warning:"Toothache may require examination by a dentist."
+    },
+
+    AC001:{
+        name:"Antacid",
+        category:"Acidity",
+        purpose:"Provides temporary relief from occasional acidity or heartburn.",
+        form:"Tablet / Liquid",
+        manufacturingDate:"12-02-2026",
+        expiryDate:"11-02-2028",
+        warning:"Frequent acidity should be discussed with a healthcare professional."
+    },
+
+    AL001:{
+        name:"Antihistamine",
+        category:"Allergy",
+        purpose:"Some antihistamines are used to relieve certain allergy symptoms.",
+        form:"Tablet",
+        manufacturingDate:"18-01-2026",
+        expiryDate:"17-01-2028",
+        warning:"Check the medicine package because some antihistamines may cause drowsiness."
+    },
+
+    BP001:{
+        name:"Pain Relief Medicine",
+        category:"Body Pain",
+        purpose:"May provide temporary relief from certain mild body aches.",
+        form:"Tablet",
+        manufacturingDate:"25-02-2026",
+        expiryDate:"24-02-2028",
+        warning:"Use only according to the medicine package or professional advice."
+    },
+
+    IN001:{
+        name:"Infection Information",
+        category:"Infection",
+        purpose:"Treatment depends on the specific type and cause of infection.",
+        form:"Varies",
+        manufacturingDate:"01-03-2026",
+        expiryDate:"28-02-2028",
+        warning:"Antibiotics and prescription medicines should only be used under professional medical guidance."
+    },
+
+    ST001:{
+        name:"Sore Throat Relief",
+        category:"Sore Throat",
+        purpose:"Some products may provide temporary symptomatic relief.",
+        form:"Lozenge / Liquid",
+        manufacturingDate:"08-02-2026",
+        expiryDate:"07-02-2028",
+        warning:"Persistent or worsening symptoms should be professionally evaluated."
+    },
+
+    VI001:{
+        name:"Vitamin / Mineral Supplement",
+        category:"Vitamin / Mineral",
+        purpose:"Provides selected vitamins or minerals depending on the product.",
+        form:"Tablet / Capsule",
+        manufacturingDate:"22-01-2026",
+        expiryDate:"21-01-2028",
+        warning:"Do not assume a supplement is needed without appropriate guidance."
+    }
+
+};
+
+
+/* =========================================================
+   HEALTH → MEDICINE
+========================================================= */
+
+const healthData = {
+
+    fever:["FE001"],
+    cough:["CO001"],
+    headache:["HE001"],
+    toothache:["TO001"],
+    acidity:["AC001"],
+    allergy:["AL001"],
+    bodyPain:["BP001"],
+    infection:["IN001"],
+    soreThroat:["ST001"],
+    vitamins:["VI001"]
+
+};
+
+
+/* =========================================================
+   TRANSLATIONS
+========================================================= */
+
+const translations = {
+
+en:{
+
+    brand:"Smart Medicine Identification",
+
+    live:"SMART HEALTHCARE SYSTEM",
+
+    heroTitle:"Smart Medicine Identification",
+
+    heroDescription:
+    "Identify medicines faster and access simple healthcare information.",
+
+    identify:"Identify Medicine",
+
+    hear:"Hear Instructions",
+
+    categories:"Health Categories",
+
+    languages:"Languages",
+
+    accessible:"Accessible",
+
+    healthTitle:"Select a Health Problem",
+
+    healthDescription:
+    "Choose a problem to view related medicine information.",
+
+    codeTitle:"Search Using Medicine Code",
+
+    codeDescription:
+    "Enter the identification code printed on the medicine.",
+
+    placeholder:"Example: FE001",
+
+    search:"Search",
+
+    hearInstructions:"Hear Instructions",
+
+    result:"Medicine Information",
+
+    medicine:"Medicine",
+
+    category:"Category",
+
+    purpose:"Purpose",
+
+    form:"Form",
+
+    warning:"Important Note",
+    manufacturing:"Manufacturing Date",
+    expiry:"Expiry Date",
+
+    verified:"✓ IDENTIFIED",
+
+    scanning:"Identifying medicine...",
+
+    scanText:"Checking the medicine identification code.",
+
+    notFound:"Medicine code not found",
+
+    notFoundText:
+    "Please check the code printed on the medicine package and try again.",
+
+    identified:
+    "Medicine identified successfully!",
+
+    inputHint:
+    "Example codes: FE001, CO001, HE001, TO001, AC001",
+
+    footerTitle:
+    "MedIdentify | Smart & Accessible Medicine Information System",
+
+    footer:
+    "⚠ Educational prototype only. Verify medicine information with a qualified healthcare professional and the medicine package.",
+
+    health:{
+        fever:"Fever",
+        cough:"Cough",
+        headache:"Headache",
+        toothache:"Toothache",
+        acidity:"Acidity",
+        allergy:"Allergy",
+        bodyPain:"Body Pain",
+        infection:"Infection",
+        soreThroat:"Sore Throat",
+        vitamins:"Vitamin / Mineral"
+    },
+
+    medicineData:{}
+
+},
+
+
+ta:{
+
+    brand:"ஸ்மார்ட் மருந்து அடையாளம் காணும் அமைப்பு",
+
+    live:"ஸ்மார்ட் சுகாதார அமைப்பு",
+
+    heroTitle:"ஸ்மார்ட் மருந்து அடையாளம் காணுதல்",
+
+    heroDescription:
+    "மருந்துகளை விரைவாக அடையாளம் கண்டு எளிய சுகாதார தகவல்களைப் பெறுங்கள்.",
+
+    identify:"மருந்தை அடையாளம் காண்க",
+
+    hear:"வழிமுறைகளைக் கேட்கவும்",
+
+    categories:"சுகாதாரப் பிரிவுகள்",
+
+    languages:"மொழிகள்",
+
+    accessible:"அணுகக்கூடியது",
+
+    healthTitle:"உடல்நலப் பிரச்சனையைத் தேர்ந்தெடுக்கவும்",
+
+    healthDescription:
+    "தொடர்புடைய மருந்து தகவலைப் பார்க்க ஒரு பிரச்சனையைத் தேர்ந்தெடுக்கவும்.",
+
+    codeTitle:"மருந்து குறியீட்டைப் பயன்படுத்தி தேடவும்",
+
+    codeDescription:
+    "மருந்தில் அச்சிடப்பட்டுள்ள அடையாளக் குறியீட்டை உள்ளிடவும்.",
+
+    placeholder:"உதாரணம்: FE001",
+
+    search:"தேடு",
+
+    hearInstructions:"வழிமுறைகளைக் கேட்கவும்",
+
+    result:"மருந்து தகவல்",
+
+    medicine:"மருந்து",
+
+    category:"வகை",
+
+    purpose:"பயன்பாடு",
+
+    form:"வடிவம்",
+
+    warning:"முக்கிய குறிப்பு",
+    manufacturing:"தயாரிப்பு தேதி",
+    expiry:"காலாவதி தேதி",
+
+    verified:"✓ அடையாளம் காணப்பட்டது",
+
+    scanning:"மருந்தை அடையாளம் காண்கிறது...",
+
+    scanText:"மருந்து அடையாளக் குறியீடு சரிபார்க்கப்படுகிறது.",
+
+    notFound:"மருந்து குறியீடு கிடைக்கவில்லை",
+
+    notFoundText:
+    "மருந்து தொகுப்பில் உள்ள குறியீட்டை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+
+    identified:"மருந்து வெற்றிகரமாக அடையாளம் காணப்பட்டது!",
+
+    inputHint:
+    "எடுத்துக்காட்டு: FE001, CO001, HE001, TO001, AC001",
+
+    footerTitle:
+    "MedIdentify | ஸ்மார்ட் மற்றும் அணுகக்கூடிய மருந்து தகவல் அமைப்பு",
+
+    footer:
+    "⚠ இது ஒரு கல்வி முன்மாதிரி மட்டுமே. மருந்து தகவலை தகுதியான சுகாதார நிபுணர் மற்றும் மருந்து தொகுப்புடன் சரிபார்க்கவும்.",
+
+    health:{
+        fever:"காய்ச்சல்",
+        cough:"இருமல்",
+        headache:"தலைவலி",
+        toothache:"பல்வலி",
+        acidity:"அமிலத்தன்மை",
+        allergy:"ஒவ்வாமை",
+        bodyPain:"உடல் வலி",
+        infection:"தொற்று",
+        soreThroat:"தொண்டை வலி",
+        vitamins:"வைட்டமின் / தாது"
+    },
+
+    medicineData:{
+
+        FE001:{
+            name:"பாராசிட்டமால்",
+            category:"காய்ச்சல் / வலி நிவாரணம்",
+            purpose:"காய்ச்சல் மற்றும் லேசான வலிக்கு தற்காலிக நிவாரணம் அளிக்கப் பயன்படுகிறது.",
+            form:"மாத்திரை"
+        },
+
+        HE001:{
+            name:"தலைவலி நிவாரண மருந்து",
+            category:"தலைவலி",
+            purpose:"சில லேசான தலைவலிகளுக்கு தற்காலிக நிவாரணம் அளிக்கலாம்.",
+            form:"மாத்திரை"
+        },
+
+        TO001:{
+            name:"பல் வலி நிவாரண மருந்து",
+            category:"பல்வலி",
+            purpose:"பல் வலிக்கு தற்காலிக நிவாரணம் அளிக்கலாம்.",
+            form:"மாத்திரை"
+        },
+
+        AC001:{
+            name:"அமிலநீக்கி",
+            category:"அமிலத்தன்மை",
+            purpose:"அவ்வப்போது ஏற்படும் அமிலத்தன்மை அல்லது நெஞ்செரிச்சலுக்கு தற்காலிக நிவாரணம் அளிக்கிறது.",
+            form:"மாத்திரை / திரவம்"
+        }
+
+    }
+
+},
+
+
+ml:{
+
+    brand:"സ്മാർട്ട് മെഡിസിൻ തിരിച്ചറിയൽ",
+
+    live:"സ്മാർട്ട് ഹെൽത്ത്‌കെയർ സിസ്റ്റം",
+
+    heroTitle:"സ്മാർട്ട് മെഡിസിൻ തിരിച്ചറിയൽ",
+
+    heroDescription:
+    "മരുന്നുകൾ വേഗത്തിൽ തിരിച്ചറിയുകയും ലളിതമായ ആരോഗ്യ വിവരങ്ങൾ നേടുകയും ചെയ്യുക.",
+
+    identify:"മരുന്ന് തിരിച്ചറിയുക",
+
+    hear:"നിർദ്ദേശങ്ങൾ കേൾക്കുക",
+
+    categories:"ആരോഗ്യ വിഭാഗങ്ങൾ",
+
+    languages:"ഭാഷകൾ",
+
+    accessible:"ആക്സസ് ചെയ്യാവുന്നത്",
+
+    healthTitle:"ആരോഗ്യ പ്രശ്നം തിരഞ്ഞെടുക്കുക",
+
+    healthDescription:
+    "ബന്ധപ്പെട്ട മരുന്ന് വിവരങ്ങൾ കാണാൻ ഒരു പ്രശ്നം തിരഞ്ഞെടുക്കുക.",
+
+    codeTitle:"മരുന്ന് കോഡ് ഉപയോഗിച്ച് തിരയുക",
+
+    codeDescription:
+    "മരുന്നിൽ അച്ചടിച്ചിരിക്കുന്ന തിരിച്ചറിയൽ കോഡ് നൽകുക.",
+
+    placeholder:"ഉദാഹരണം: FE001",
+
+    search:"തിരയുക",
+
+    hearInstructions:"നിർദ്ദേശങ്ങൾ കേൾക്കുക",
+
+    result:"മരുന്ന് വിവരങ്ങൾ",
+
+    medicine:"മരുന്ന്",
+
+    category:"വിഭാഗം",
+
+    purpose:"ഉപയോഗം",
+
+    form:"രൂപം",
+
+    warning:"പ്രധാന കുറിപ്പ്",
+    manufacturing:"നിർമ്മാണ തീയതി",
+    expiry:"കാലാവധി തീയതി",
+
+    verified:"✓ തിരിച്ചറിഞ്ഞു",
+
+    scanning:"മരുന്ന് തിരിച്ചറിയുന്നു...",
+
+    scanText:"മരുന്നിന്റെ തിരിച്ചറിയൽ കോഡ് പരിശോധിക്കുന്നു.",
+
+    notFound:"മരുന്ന് കോഡ് കണ്ടെത്തിയില്ല",
+
+    notFoundText:
+    "മരുന്ന് പാക്കേജിലെ കോഡ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+
+    identified:"മരുന്ന് വിജയകരമായി തിരിച്ചറിഞ്ഞു!",
+
+    inputHint:
+    "ഉദാഹരണം: FE001, CO001, HE001, TO001, AC001",
+
+    footerTitle:
+    "MedIdentify | സ്മാർട്ട് & ആക്സസ് ചെയ്യാവുന്ന മെഡിസിൻ ഇൻഫർമേഷൻ സിസ്റ്റം",
+
+    footer:
+    "⚠ ഇത് ഒരു വിദ്യാഭ്യാസ പ്രോട്ടോടൈപ്പ് മാത്രമാണ്. യോഗ്യനായ ആരോഗ്യ വിദഗ്ധനുമായും മരുന്ന് പാക്കേജുമായും വിവരങ്ങൾ പരിശോധിക്കുക.",
+
+    health:{
+        fever:"പനി",
+        cough:"ചുമ",
+        headache:"തലവേദന",
+        toothache:"പല്ലുവേദന",
+        acidity:"അസിഡിറ്റി",
+        allergy:"അലർജി",
+        bodyPain:"ശരീര വേദന",
+        infection:"അണുബാധ",
+        soreThroat:"തൊണ്ടവേദന",
+        vitamins:"വിറ്റാമിൻ / ധാതു"
+    },
+
+    medicineData:{}
+
+},
+
+
+hi:{
+
+    brand:"स्मार्ट मेडिसिन पहचान",
+
+    live:"स्मार्ट हेल्थकेयर सिस्टम",
+
+    heroTitle:"स्मार्ट मेडिसिन पहचान",
+
+    heroDescription:
+    "दवाओं की तेजी से पहचान करें और सरल स्वास्थ्य जानकारी प्राप्त करें।",
+
+    identify:"दवा पहचानें",
+
+    hear:"निर्देश सुनें",
+
+    categories:"स्वास्थ्य श्रेणियां",
+
+    languages:"भाषाएं",
+
+    accessible:"सुलभ",
+
+    healthTitle:"स्वास्थ्य समस्या चुनें",
+
+    healthDescription:
+    "संबंधित दवा की जानकारी देखने के लिए समस्या चुनें।",
+
+    codeTitle:"दवा कोड से खोजें",
+
+    codeDescription:
+    "दवा पर छपा पहचान कोड दर्ज करें।",
+
+    placeholder:"उदाहरण: FE001",
+
+    search:"खोजें",
+
+    hearInstructions:"निर्देश सुनें",
+
+    result:"दवा की जानकारी",
+
+    medicine:"दवा",
+
+    category:"श्रेणी",
+
+    purpose:"उपयोग",
+
+    form:"रूप",
+
+    warning:"महत्वपूर्ण सूचना",
+    manufacturing:"निर्माण तिथि",
+    expiry:"समाप्ति तिथि",
+
+    verified:"✓ पहचान सफल",
+
+    scanning:"दवा की पहचान हो रही है...",
+
+    scanText:"दवा पहचान कोड की जांच की जा रही है।",
+
+    notFound:"दवा कोड नहीं मिला",
+
+    notFoundText:
+    "दवा पैकेज पर छपे कोड की जांच करके दोबारा प्रयास करें।",
+
+    identified:"दवा सफलतापूर्वक पहचानी गई!",
+
+    inputHint:
+    "उदाहरण: FE001, CO001, HE001, TO001, AC001",
+
+    footerTitle:
+    "MedIdentify | स्मार्ट और सुलभ दवा सूचना प्रणाली",
+
+    footer:
+    "⚠ यह केवल एक शैक्षिक प्रोटोटाइप है। दवा की जानकारी योग्य स्वास्थ्य पेशेवर और दवा पैकेज से सत्यापित करें।",
+
+    health:{
+        fever:"बुखार",
+        cough:"खांसी",
+        headache:"सिरदर्द",
+        toothache:"दांत दर्द",
+        acidity:"एसिडिटी",
+        allergy:"एलर्जी",
+        bodyPain:"शरीर में दर्द",
+        infection:"संक्रमण",
+        soreThroat:"गले में खराश",
+        vitamins:"विटामिन / खनिज"
+    },
+
+    medicineData:{}
+
+},
+
+
+te:{
+
+    brand:"స్మార్ట్ మెడిసిన్ గుర్తింపు",
+
+    live:"స్మార్ట్ హెల్త్‌కేర్ సిస్టమ్",
+
+    heroTitle:"స్మార్ట్ మెడిసిన్ గుర్తింపు",
+
+    heroDescription:
+    "మందులను వేగంగా గుర్తించి సులభమైన ఆరోగ్య సమాచారాన్ని పొందండి.",
+
+    identify:"మందును గుర్తించండి",
+
+    hear:"సూచనలు వినండి",
+
+    categories:"ఆరోగ్య విభాగాలు",
+
+    languages:"భాషలు",
+
+    accessible:"అందుబాటులో",
+
+    healthTitle:"ఆరోగ్య సమస్యను ఎంచుకోండి",
+
+    healthDescription:
+    "సంబంధిత మందు సమాచారాన్ని చూడటానికి సమస్యను ఎంచుకోండి.",
+
+    codeTitle:"మందు కోడ్ ఉపయోగించి శోధించండి",
+
+    codeDescription:
+    "మందుపై ముద్రించిన గుర్తింపు కోడ్‌ను నమోదు చేయండి.",
+
+    placeholder:"ఉదాహరణ: FE001",
+
+    search:"శోధించండి",
+
+    hearInstructions:"సూచనలు వినండి",
+
+    result:"మందు సమాచారం",
+
+    medicine:"మందు",
+
+    category:"వర్గం",
+
+    purpose:"ఉపయోగం",
+
+    form:"రూపం",
+
+    warning:"ముఖ్యమైన గమనిక",
+    manufacturing:"తయారీ తేదీ",
+    expiry:"గడువు తేదీ",
+
+    verified:"✓ గుర్తించబడింది",
+
+    scanning:"మందును గుర్తిస్తోంది...",
+
+    scanText:"మందు గుర్తింపు కోడ్‌ను తనిఖీ చేస్తోంది.",
+
+    notFound:"మందు కోడ్ కనుగొనబడలేదు",
+
+    notFoundText:
+    "మందు ప్యాకేజీపై ముద్రించిన కోడ్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+
+    identified:"మందు విజయవంతంగా గుర్తించబడింది!",
+
+    inputHint:
+    "ఉదాహరణ: FE001, CO001, HE001, TO001, AC001",
+
+    footerTitle:
+    "MedIdentify | స్మార్ట్ & అందుబాటులో ఉండే మందుల సమాచార వ్యవస్థ",
+
+    footer:
+    "⚠ ఇది విద్యా ప్రోటోటైప్ మాత్రమే. అర్హత కలిగిన ఆరోగ్య నిపుణుడు మరియు మందు ప్యాకేజీతో సమాచారాన్ని ధృవీకరించండి.",
+
+    health:{
+        fever:"జ్వరం",
+        cough:"దగ్గు",
+        headache:"తలనొప్పి",
+        toothache:"పంటి నొప్పి",
+        acidity:"ఆమ్లత్వం",
+        allergy:"అలెర్జీ",
+        bodyPain:"శరీర నొప్పి",
+        infection:"ఇన్ఫెక్షన్",
+        soreThroat:"గొంతు నొప్పి",
+        vitamins:"విటమిన్ / ఖనిజ"
+    },
+
+    medicineData:{}
+
+}
+
+};
+
+
+/* =========================================================
+   DOM
+========================================================= */
+
+const languageSelect =
+document.getElementById("languageSelect");
+
+const medicineCode =
+document.getElementById("medicineCode");
+
+const searchBtn =
+document.getElementById("searchBtn");
+
+const resultSection =
+document.getElementById("resultSection");
+
+const resultContent =
+document.getElementById("resultContent");
+
+
+let currentLanguage="en";
+
+
+/* =========================================================
+   TRANSLATE COMPLETE PAGE
+========================================================= */
+
+function updateLanguage(lang){
+
+    currentLanguage=lang;
+
+    const t=translations[lang];
+
+    document.documentElement.lang=lang;
+
+
+    document.getElementById("brandSubtitle")
+    .textContent=t.brand;
+
+    document.getElementById("liveText")
+    .textContent=t.live;
+
+    document.getElementById("heroTitle")
+    .innerHTML=
+        t.heroTitle.replace(
+            "Identification",
+            "<span>Identification</span>"
+        );
+
+    document.getElementById("heroDescription")
+    .textContent=t.heroDescription;
+
+    document.getElementById("identifyText")
+    .textContent=t.identify;
+
+    document.getElementById("heroSpeakText")
+    .textContent=t.hear;
+
+    document.getElementById("stat1")
+    .textContent=t.categories;
+
+    document.getElementById("stat2")
+    .textContent=t.languages;
+
+    document.getElementById("stat3")
+    .textContent=t.accessible;
+
+    document.getElementById("healthTitle")
+    .textContent=t.healthTitle;
+
+    document.getElementById("healthDescription")
+    .textContent=t.healthDescription;
+
+    document.getElementById("healthInstructionText")
+    .textContent=t.hearInstructions;
+
+    document.getElementById("codeTitle")
+    .textContent=t.codeTitle;
+
+    document.getElementById("codeDescription")
+    .textContent=t.codeDescription;
+
+    document.getElementById("codeInstructionText")
+    .textContent=t.hearInstructions;
+
+    document.getElementById("searchText")
+    .textContent=t.search;
+
+    document.getElementById("medicineCode")
+    .placeholder=t.placeholder;
+
+    document.getElementById("inputHint")
+    .textContent=t.inputHint;
+
+    document.getElementById("resultTitle")
+    .textContent=t.result;
+
+    document.getElementById("footerTitle")
+    .textContent=t.footerTitle;
+
+    document.getElementById("footerWarning")
+    .textContent=t.footer;
+
+
+    /* HEALTH CARDS */
+
+    document.querySelectorAll(
+        ".health-name"
+    ).forEach(card=>{
+
+        const key=card.dataset.key;
+
+        card.textContent=
+            t.health[key];
+
+    });
+
+
+    /* FLOATING CARDS */
+
+    document.getElementById("floatMedicine")
+    .textContent=t.medicine;
+
+    document.getElementById("floatIdentified")
+    .textContent=t.verified.replace("✓ ","");
+
+    document.getElementById("floatStatus")
+    .textContent=
+        lang==="en" ? "Status" :
+        lang==="ta" ? "நிலை" :
+        lang==="ml" ? "നില" :
+        lang==="hi" ? "स्थिति" :
+        "స్థితి";
+
+    document.getElementById("floatReady")
+    .textContent=
+        lang==="en" ? "Ready" :
+        lang==="ta" ? "தயார்" :
+        lang==="ml" ? "തയ്യാർ" :
+        lang==="hi" ? "तैयार" :
+        "సిద్ధం";
+
+    document.getElementById("floatAccess")
+    .textContent=
+        lang==="en" ? "Accessibility" :
+        lang==="ta" ? "அணுகல்" :
+        lang==="ml" ? "ആക്സസ്" :
+        lang==="hi" ? "पहुंच" :
+        "అందుబాటు";
+
+    document.getElementById("floatVoice")
+    .textContent=
+        lang==="en" ? "Voice Enabled" :
+        lang==="ta" ? "குரல் இயக்கப்பட்டது" :
+        lang==="ml" ? "വോയ്സ് പ്രവർത്തനക്ഷമം" :
+        lang==="hi" ? "वॉइस सक्षम" :
+        "వాయిస్ ప్రారంభించబడింది";
+
+
+    /* UPDATE EXISTING RESULT */
+
+    if(
+        resultSection.style.display!=="none"
+    ){
+
+        const code=
+            medicineCode.value
+            .trim()
+            .toUpperCase();
+
+        if(medicines[code]){
+
+            showMedicine(code,false);
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   MEDICINE RESULT
+========================================================= */
+
+function createMedicineHTML(code){
+
+    const medicine=medicines[code];
+    const t=translations[currentLanguage];
+    const translated=
+        t.medicineData &&
+        t.medicineData[code];
+
+    const name=
+        translated?.name ||
+        medicine.name;
+
+    const category=
+        translated?.category ||
+        medicine.category;
+
+    const purpose=
+        translated?.purpose ||
+        medicine.purpose;
+
+    const form=
+        translated?.form ||
+        medicine.form;
+
+
+    return `
+
+    <div class="medicine-result">
+
+        <div class="result-top">
+
+            <div class="medicine-name">
+
+                <div class="medicine-icon">
+                    💊
+                </div>
+
+                <div>
+
+                    <h3>
+                        ${name}
+                    </h3>
+
+                    <p>
+                        ${code}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="verified">
+                ${t.verified}
+            </div>
+
+        </div>
+
+
+        <div class="medicine-info-grid">
+
+            <div class="info-item">
+
+                <label>
+                    ${t.medicine} Code
+                </label>
+
+                <strong>
+                    ${code}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <label>
+                    ${t.category}
+                </label>
+
+                <strong>
+                    ${category}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <label>
+                    ${t.purpose}
+                </label>
+
+                <strong>
+                    ${purpose}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <label>
+                    ${t.form}
+                </label>
+
+                <strong>
+                    ${form}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item date-card">
+
+                <label>
+                    📅 ${t.manufacturing}
+                </label>
+
+                <strong>
+                    ${medicine.manufacturingDate}
+                </strong>
+
+            </div>
+
+
+            <div class="info-item expiry-card">
+
+                <label>
+                    ⏳ ${t.expiry}
+                </label>
+
+                <strong>
+                    ${medicine.expiryDate}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-note">
+
+            <strong>
+                ⚠ ${t.warning}
+            </strong>
+
+            <br><br>
+
+            ${medicine.warning}
+
+        </div>
+
+
+        <div class="result-actions">
+
+            <button
+                class="result-action"
+                onclick="speakMedicine('${code}')">
+
+                🔊 ${t.hear}
+
+            </button>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchMedicine(){
+
+    const code=
+        medicineCode.value
+        .trim()
+        .toUpperCase();
+
+
+    if(!code){
+
+        showNoResult();
+
+        return;
+
+    }
+
+
+    resultSection.style.display="block";
+
+
+    resultContent.innerHTML=`
+
+        <div class="scanning">
+
+            <div class="scan-circle"></div>
+
+            <h3>
+                ${translations[currentLanguage].scanning}
+            </h3>
+
+            <p>
+                ${translations[currentLanguage].scanText}
+            </p>
+
+        </div>
+
+    `;
+
+
+    resultSection.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+
+    setTimeout(()=>{
+
+        if(medicines[code]){
+
+            showMedicine(code,true);
+
+        }else{
+
+            showNoResult();
+
+        }
+
+    },900);
+
+}
+
+
+/* =========================================================
+   SHOW MEDICINE
+========================================================= */
+
+function showMedicine(code,notify=true){
+
+    resultSection.style.display="block";
+
+    resultContent.innerHTML=
+        createMedicineHTML(code);
+
+
+    resultSection.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+
+    if(notify){
+
+        showNotification(
+            translations[currentLanguage]
+            .identified
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   NO RESULT
+========================================================= */
+
+function showNoResult(){
+
+    const t=
+        translations[currentLanguage];
+
+
+    resultSection.style.display="block";
+
+
+    resultContent.innerHTML=`
+
+        <div class="no-result">
+
+            <div class="no-icon">
+                🔎
+            </div>
+
+            <h3>
+                ❌ ${t.notFound}
+            </h3>
+
+            <p>
+                ${t.notFoundText}
+            </p>
+
+        </div>
+
+    `;
+
+
+    resultSection.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
+
+/* =========================================================
+   SEARCH EVENTS
+========================================================= */
+
+searchBtn.addEventListener(
+    "click",
+    searchMedicine
+);
+
+
+medicineCode.addEventListener(
+    "keydown",
+    event=>{
+
+        if(event.key==="Enter"){
+
+            searchMedicine();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   HEALTH CARD
+========================================================= */
+
+document.querySelectorAll(
+    ".health-card"
+).forEach(card=>{
+
+    card.addEventListener(
+        "click",
+        ()=>{
+
+            document.querySelectorAll(
+                ".health-card"
+            ).forEach(c=>
+                c.classList.remove(
+                    "selected"
+                )
+            );
+
+            card.classList.add(
+                "selected"
+            );
+
+
+            const problem=
+                card.dataset.problem;
+
+            const codes=
+                healthData[problem];
+
+
+            if(codes && codes.length){
+
+                medicineCode.value=
+                    codes[0];
+
+                showMedicine(
+                    codes[0],
+                    true
+                );
+
+            }
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   IDENTIFY BUTTON
+========================================================= */
+
+document.getElementById(
+    "identifyBtn"
+).addEventListener(
+    "click",
+    ()=>{
+
+        document.getElementById(
+            "searchSection"
+        ).scrollIntoView({
+            behavior:"smooth"
+        });
+
+        setTimeout(
+            ()=>medicineCode.focus(),
+            600
+        );
+
+    }
+);
+
+
+/* =========================================================
+   CLOSE RESULT
+========================================================= */
+
+document.getElementById(
+    "closeResult"
+).addEventListener(
+    "click",
+    ()=>{
+
+        resultSection.style.display="none";
+
+    }
+);
+
+
+/* =========================================================
+   SPEECH
+========================================================= */
+
+function speakText(text){
+
+    if(!("speechSynthesis" in window)){
+        alert("Voice is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const languageMap={
+        en:"en-IN",
+        ta:"ta-IN",
+        ml:"ml-IN",
+        hi:"hi-IN",
+        te:"te-IN"
+    };
+
+    const targetLang=languageMap[currentLanguage] || "en-IN";
+
+    const speech=
+        new SpeechSynthesisUtterance(text);
+
+    speech.lang=targetLang;
+    speech.rate=.85;
+    speech.pitch=1;
+    speech.volume=1;
+
+
+    function selectVoice(){
+
+        const voices=
+            speechSynthesis.getVoices();
+
+        let voice=voices.find(v=>
+            v.lang &&
+            v.lang.toLowerCase()===
+            targetLang.toLowerCase()
+        );
+
+        if(!voice){
+            voice=voices.find(v=>
+                v.lang &&
+                v.lang.toLowerCase().startsWith(
+                    currentLanguage.toLowerCase()
+                )
+            );
+        }
+
+        if(!voice){
+            voice=voices.find(v=>
+                v.lang &&
+                v.lang.toLowerCase().includes(
+                    currentLanguage.toLowerCase()
+                )
+            );
+        }
+
+        if(voice){
+            speech.voice=voice;
+        }
+
+        speechSynthesis.speak(speech);
+    }
+
+
+    const voices=speechSynthesis.getVoices();
+
+    if(voices.length){
+        selectVoice();
+    }else{
+        speechSynthesis.onvoiceschanged=function(){
+            speechSynthesis.onvoiceschanged=null;
+            selectVoice();
+        };
+    }
+
+}
+
+document.getElementById(
+    "heroSpeakBtn"
+).addEventListener(
+    "click",
+    ()=>{
+
+        const t=
+            translations[currentLanguage];
+
+        speakText(
+            t.heroDescription
+        );
+
+    }
+);
+
+
+document.getElementById(
+    "healthInstructionBtn"
+).addEventListener(
+    "click",
+    ()=>{
+
+        const t=
+            translations[currentLanguage];
+
+        speakText(
+            t.healthDescription
+        );
+
+    }
+);
+
+
+document.getElementById(
+    "codeInstructionBtn"
+).addEventListener(
+    "click",
+    ()=>{
+
+        const t=
+            translations[currentLanguage];
+
+        speakText(
+            t.codeDescription
+        );
+
+    }
+);
+
+
+/* =========================================================
+   SPEAK MEDICINE
+========================================================= */
+
+function speakMedicine(code){
+
+    const medicine=medicines[code];
+    const t=translations[currentLanguage];
+    const translated=t.medicineData?.[code];
+
+    const name=
+        translated?.name ||
+        medicine.name;
+
+    const category=
+        translated?.category ||
+        medicine.category;
+
+    const purpose=
+        translated?.purpose ||
+        medicine.purpose;
+
+    const form=
+        translated?.form ||
+        medicine.form;
+
+    const speechText=
+        `${name}. `+
+        `${t.category}: ${category}. `+
+        `${t.purpose}: ${purpose}. `+
+        `${t.form}: ${form}. `+
+        `${t.manufacturing}: ${medicine.manufacturingDate}. `+
+        `${t.expiry}: ${medicine.expiryDate}. `+
+        `${t.warning}: ${medicine.warning}.`;
+
+    speakText(speechText);
+
+}
+
+/* =========================================================
+   LANGUAGE CHANGE
+========================================================= */
+
+languageSelect.addEventListener(
+    "change",
+    ()=>{
+        updateLanguage(
+            languageSelect.value
+        );
+    }
+);
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+document.getElementById(
+    "themeBtn"
+).addEventListener(
+    "click",
+    ()=>{
+
+        document.body.classList.toggle(
+            "dark"
+        );
+
+        const dark=
+            document.body.classList.contains(
+                "dark"
+            );
+
+        document.getElementById(
+            "themeBtn"
+        ).textContent=
+            dark ? "☀️" : "🌙";
+
+    }
+);
+
+
+/* =========================================================
+   TOP BUTTON
+========================================================= */
+
+document.getElementById(
+    "topBtn"
+).addEventListener(
+    "click",
+    ()=>{
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    }
+);
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+function showNotification(message){
+
+    const notification=
+        document.createElement(
+            "div"
+        );
+
+    notification.className=
+        "notification";
+
+    notification.textContent=
+        "✓ " + message;
+
+
+    document.body.appendChild(
+        notification
+    );
+
+
+    setTimeout(
+        ()=>notification.classList.add(
+            "show"
+        ),
+        50
+    );
+
+
+    setTimeout(
+        ()=>{
+
+            notification.classList.remove(
+                "show"
+            );
+
+            setTimeout(
+                ()=>notification.remove(),
+                400
+            );
+
+        },
+        2500
+    );
+
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+function createParticle(){
+
+    const p=
+        document.createElement(
+            "span"
+        );
+
+    p.className="particle";
+
+    p.textContent=
+        ["✚","✦","⚕","•","✧"][
+            Math.floor(
+                Math.random()*5
+            )
+        ];
+
+    p.style.left=
+        Math.random()*100+"vw";
+
+    p.style.fontSize=
+        (10+Math.random()*18)+"px";
+
+    const duration=
+        7000+
+        Math.random()*7000;
+
+    p.style.animationDuration=
+        duration+"ms";
+
+    document.querySelector(
+        ".background"
+    ).appendChild(p);
+
+
+    setTimeout(
+        ()=>p.remove(),
+        duration
+    );
+
+}
+
+
+setInterval(
+    createParticle,
+    600
+);
+
+
+/* =========================================================
+   HEALTH CARD ENTRANCE
+========================================================= */
+
+document.querySelectorAll(
+    ".health-card"
+).forEach(
+    (card,index)=>{
+
+        card.style.opacity="0";
+
+        card.style.transform=
+            "translateY(20px)";
+
+
+        setTimeout(
+            ()=>{
+
+                card.style.transition=
+                    "all .6s ease";
+
+                card.style.opacity="1";
+
+                card.style.transform=
+                    "translateY(0)";
+
+            },
+            150+index*80
+        );
+
+    }
+);
+
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+S
+updateLanguage("en");
+
+</script>
+
+</body>
+</html>
